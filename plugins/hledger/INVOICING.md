@@ -179,8 +179,16 @@ live budget views if you want them.
    - Labour hours and total (per-day breakdown)
    - Materials if any
    - Suggested invoice number (`INV-2026-001` — sequential across all projects for this client)
-4. Confirm or edit: Invoice #, Date, Due date, Notes
-5. Click **Generate**
+4. Set **Bill through**: the last day of work this invoice covers, today unless you
+   change it. The totals follow. **Date** is only the date printed on the invoice, so you
+   can issue an invoice for November in late December without swallowing December's work.
+5. Confirm or edit: Invoice #, Date, Due date, Notes
+6. Click **Generate**
+
+**What the dialog tells you:** a ⛔ line stops the invoice (hours with no dollars, an amount
+that isn't hours × rate, a period already invoiced, nothing to bill) and says what to fix. A
+⚠ line doesn't stop it: work this invoice leaves for the next one, or a journal that is behind
+the diary.
 
 The invoice note is created at `projects/acme/invoices/INV-2026-001.md` and
 opens automatically.
@@ -218,15 +226,25 @@ the client-facing PDF.
 
 ## 10. Progressive billing — invoicing a project in stages
 
-When you generate an invoice, nb-web appends a marker to the project diary:
+When you generate an invoice, nb-web adds a marker to the project diary, after the last day
+it covers:
 
 ```
-> INVOICED: INV-2026-001  2026-07-05  $630.00 cash
+> INVOICED: INV-2026-001  2026-07-05  $630.00 cash  thru 2026-07-04
 ```
+
+The first date is the issue date. `thru` is the last day billed, and is where the next invoice
+starts from. A marker without `thru` (older ones, or typed by hand) uses its first date for both.
 
 This renders in red monospace in the diary — clearly visible, clearly "this
-period is closed." The next time you click Invoice, only work logged **after**
-this marker is included.
+period is closed." The next time you click Invoice, only work dated **after**
+the `thru` day is included.
+
+**Already sent a paper invoice?** Click Invoice, set Bill through to its last day and Date to
+its date, and Generate. Then **Mark Paid** on it if it's paid.
+
+A marker with no number or date is ignored, so that work would be billed again: the
+`project-invoiced-marker` check flags one.
 
 **To regenerate the same invoice period:** delete the marker line from the
 diary, then click Invoice again.
@@ -276,7 +294,7 @@ just finished.
 | Since last invoice | Everything billed since the last `> INVOICED:` marker |
 | Future | Everything not yet logged as of today (dates are hidden here — nothing's actually scheduled yet) |
 | Whole job | Everything, start to finish |
-| Up to a milestone | Bill/quote everything through a named milestone, inclusive — useful for billing one completed phase at a time, regardless of where in the file it currently sits |
+| Up to a milestone | Bill/quote everything through a named milestone, inclusive (an invoice leaves out periods already invoiced) — useful for billing one completed phase at a time, regardless of where in the file it currently sits |
 | Since a milestone | Everything logged after a named milestone |
 
 Invoice deliberately offers a narrower set of these (no Future/Whole-job) — those don't make

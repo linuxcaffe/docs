@@ -145,11 +145,36 @@ through to the older flat/journal-based path instead — masked because that fal
 its rate from real historical journal amounts and happened to still produce a plausible total
 regardless of which note in the folder was selected.
 
+## Bill through, `thru`, and refusals (2026-12-27)
+
+`> INVOICED: num  issued  $total btype  thru YYYY-MM-DD`. One date used to be both the issue date
+and the cutoff, so an invoice issued after the period it covered swallowed the days between.
+`_marker_cutoff(ref)` reads `thru`, else the first date (every older marker). Its twin is
+`_cbqlCutoff` in `nbweb-codeblocks.js`; `project-date-sequence.sh` reads it too. A marker with no
+date cuts nothing off, in both calculation paths.
+
+- **`_invoice_draft()`** is the one computation behind invoice preflight and generate (quotes
+  still use `_billing_summary_for_scope`). `through` (default today) bounds `since_invoice` only.
+  It returns `thru`, `problems` (generate answers 422) and `warnings`.
+- **With milestones**, `thru` is the last diary day at or before the last billed milestone, not
+  `through`: work after that milestone isn't on the invoice, so the cutoff must not pass it.
+- **`until_marker` on an invoice** starts after the last cutoff. The scope itself reaches back to
+  the top of the diary, and re-billed invoiced periods.
+- **`_insert_invoiced_marker`** puts the marker before the first later diary heading, else before
+  `> TODAY:`: the Time and Timeline blocks slice by position, invoices by date, and both must agree.
+- **Account names contain spaces.** Journal amounts were read with `Assets:AR:\S+`, so
+  "Acme:Garden shed" billed $0.00. Match `.*\S`, and quote accounts in `hl` queries.
+- **Two timedot parsers**, twins until the diary is read in one place: `_parse_timedot` (app.py)
+  and `_timedotParseLine` (js). `test_timedot_parse.py` holds the shared forms.
+
+Tests: `test_invoice_bill_through.py`, `test_invoice_project_name_with_spaces.py`,
+`invoice-dialog.spec.js`.
+
 ## Preflight/generate parity
 
 The preflight dialog's live preview must go through the **exact same computation** as the real
 Generate action — a separate "close enough" approximation will eventually visibly disagree.
-`_billing_summary_for_scope()`, shared by both preflight endpoints, makes the identical
+`_billing_summary_for_scope()` (quote preflight; invoices use `_invoice_draft`), makes the identical
 milestone-groups-preferred decision generate already makes. Before this existed, preflight
 always computed via the flat/journal-based path (filtering `future` by real wall-clock date)
 while generate preferred the marker-grouped computation (filtering `future` by line position
@@ -159,8 +184,8 @@ was actively lying about what clicking Generate would do.
 
 ## Marker placement
 
-`> INVOICED:` is inserted immediately before the literal `> TODAY:` line
-(`_insert_before_today`), never appended to the file's end — new diary content is always
+`> INVOICED:` is inserted after the last day it covers (`_insert_invoiced_marker`), at the latest
+immediately before the literal `> TODAY:` line (`_insert_before_today`), never appended to the file's end — new diary content is always
 inserted near the top, so an end-of-file marker would land structurally after all future work,
 backwards for a marker whose whole job is to define a billing cutoff. The same helper backs
 `/api/project/write-marker`'s `position='before_today'` option (used by the Timeline's own
