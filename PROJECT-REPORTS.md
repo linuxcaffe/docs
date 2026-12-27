@@ -121,6 +121,15 @@ clock: work                 # everything under it must belong to a project
 clock_ignore: work:drive    # except these
 ```
 
+**Dots** are for the small things you log after the fact: an errand, a phone call, a dog walk. The
+second row of the home-screen button's list goes over to them. They're kept in their own file beside
+the clock's, so logging one doesn't clock you out, and the clock check doesn't count them. Name the
+ones you log often in `~/.task/config/timelog.rc`, and each becomes one tap:
+
+```
+timelog.dot-alias.dog = home:dog-walk 20m
+```
+
 **Driving** is worth clocking even when you don't bill it: `work:drive` keeps it beside the paid
 hours, so you can see what a job really took. `t b work` totals every `work:` account. For a tax
 claim you also need kilometres, which a clock can't give you: put them in the clock-out comment.
