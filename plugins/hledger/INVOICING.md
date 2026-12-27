@@ -1,6 +1,7 @@
 # Invoicing with NbWeb-hledger
 
-A walkthrough from new project to PDF in the client's inbox.
+A walkthrough from new project to PDF in the client's inbox, with every option. For the everyday
+routine, phone included, start at [[docs:PROJECT-REPORTS.md]].
 
 ---
 
@@ -43,17 +44,18 @@ project note.
 
 ## 3. Create the project folder structure
 
+The quick way: **[+]** on any project header creates everything in steps 2, 3, 4 and 6. This is what
+it makes, if you'd rather do it by hand:
+
 ```
 projects/
   acme/
-    invoices/       ← create this folder; invoices land here
+    invoices/       ← created with the first invoice
     painting/
       painting.md           ← project diary (you create)
       painting-reports.md   ← reports note (you create)
       journals/             ← auto-created on first timedot save
 ```
-
-Create the client-level `invoices/` folder before generating your first invoice.
 
 ---
 
@@ -329,10 +331,10 @@ per client relationship.
 
 ## Troubleshooting
 
-**Invoice shows $0.00**
-- Check that `journal:` in the reports note points to the correct master journal
-- Check that `Assets:AR:` is the account prefix (not `Assets:AccountsReceivable:`)
-- Check that the labour journal has been generated (open the `journals/` folder)
+**The dialog won't generate**
+- The ⛔ line says why. "The diary has … but the journal has none": save any timedot block in the
+  diary to rebuild the journal
+- "Nothing to bill": the last `> INVOICED:` line's `thru` date already covers the work
 
 **To: block shows raw contact ref instead of name**
 - Check that `client: "contacts:acme.md"` matches the actual filename in your contacts notebook
