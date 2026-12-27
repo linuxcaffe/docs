@@ -117,6 +117,19 @@ Every time you save a timedot block, nb-web automatically rebuilds:
 
 No scripts, no cron jobs.
 
+### Clocking on the phone
+
+If you clock work with `t` on a phone that syncs to the `mobile` notebook, name the account in the
+project note:
+
+```yaml
+clock: work:acme            # sub-accounts count; a list is fine
+clock_from: 2026-11-19      # optional: ignore anything clocked before this day
+```
+
+The `project-clock-unlogged` check then lists days where the clock has more time than the diary,
+rounded to a quarter hour. Nothing is added for you: the diary is what gets billed.
+
 ### Changing your rate mid-project
 
 If your rate changes partway through — an annual increase, a renegotiation — drop
