@@ -122,7 +122,8 @@ clock_ignore: work:drive    # except these
 ```
 
 **Dots** are for the small things you log after the fact: an errand, a phone call, a dog walk. The
-second row of the home-screen button's list goes over to them. They're kept in their own file beside
+second row of the home-screen button's list goes over to them. It opens there next time too, with a
+blue icon, until you tap the clock's row. They're kept in their own file beside
 the clock's, so logging one doesn't clock you out, and the clock check doesn't count them. Name the
 ones you log often in `~/.task/config/timelog.rc`, and each becomes one tap:
 
