@@ -112,6 +112,15 @@ Log the day, or leave it if it wasn't billable. A stretch over 12 hours is treat
 clock-out: it's named, but not counted. The last line says how recent the clock data is. If that's
 an old date, sync first.
 
+**Work with no project** is the other gap. Put this on the dashboard above your projects, and
+`project-clock-unclaimed` lists every clocked `work:` account that isn't some project's `clock:`,
+a new client's first day for example:
+
+```yaml
+clock: work                 # everything under it must belong to a project
+clock_ignore: work:drive    # except these
+```
+
 **Driving** is worth clocking even when you don't bill it: `work:drive` keeps it beside the paid
 hours, so you can see what a job really took. `t b work` totals every `work:` account. For a tax
 claim you also need kilometres, which a clock can't give you: put them in the clock-out comment.
