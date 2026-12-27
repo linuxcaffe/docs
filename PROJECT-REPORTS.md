@@ -27,7 +27,7 @@ invoice option, [[docs:CODEBLOCKS.md]] each block, [[docs:dev/dev-billing-milest
 
 **At the desk, once a day or so**
 1. Sync the `mobile` notebook, so the phone's entries are on this machine.
-2. Open the project's diary, **+ Today**, and log the hours in a `timedot` block.
+2. Open the project's diary, choose **[+] → Today**, and log the hours in a `timedot` block.
 3. Add materials you're billing on to a `csv materials` block.
 4. Look at the checks badge: it names clocked days you haven't logged.
 
@@ -70,7 +70,7 @@ being read properly.
 
 ## The diary
 
-- One heading per day: `## 2027-01-04`. **+ Today** adds it for you, above `> TODAY:`.
+- One heading per day: `## 2027-01-04`. **[+] → Today** adds it for you, above `> TODAY:`.
 - Checklists (`- [ ]`, `- [x]`) show up in quotes under their milestone. Other prose stays private.
 - Nothing is removed from a diary. It only grows.
 
